@@ -8005,7 +8005,7 @@ const CATEGORIES = [
   {
     id: 'cat-son-eklenenler-film',
     title: 'Son Eklenenler',
-    poster: 'assets/img/kategori_son_eklenenler.webp?v=2',
+    poster: 'assets/img/kategori_son_eklenenler.webp',
     desc: 'Sitemize en son eklenen en yeni 6 film.',
     key: 'son-eklenenler-film'
   },
@@ -8036,56 +8036,109 @@ const SERIES_CATEGORIES = [
   {
     id: 'cat-dizi-aksiyon-macera',
     title: 'Aksiyon & Macera',
-    poster: 'assets/img/kategori_aksiyon_macera.webp',
+    poster: 'assets/img/kategori_dizi_aksiyon_macera.webp',
     desc: 'Nefes kesen kovalamacalar, patlamalar ve yüksek tempolu destansı maceralar.',
     key: 'dizi-aksiyon-macera'
   },
   {
     id: 'cat-dizi-suc-polisiye',
     title: 'Suç & Polisiye',
-    poster: 'assets/img/kategori_suc_polisiye.webp',
+    poster: 'assets/img/kategori_dizi_suc_polisiye.webp',
     desc: 'Sürükleyici çatışmalar, mafya dünyası, dedektif hikayeleri ve nefes kesen operasyonlar.',
     key: 'dizi-suc-polisiye'
   },
   {
     id: 'cat-dizi-bilim-kurgu',
     title: 'Fantastik & Bilim Kurgu',
-    poster: 'assets/img/kategori_fantastik_bilimkurgu.webp',
+    poster: 'assets/img/kategori_dizi_fantastik_bilimkurgu.webp',
     desc: 'Zaman kırılmaları, gizemli güçler, destansı evrenler ve distopik gelecekler.',
     key: 'dizi-bilim-kurgu'
   },
   {
     id: 'cat-son-eklenenler-dizi',
     title: 'Son Eklenenler',
-    poster: 'assets/img/kategori_son_eklenenler.webp?v=2',
+    poster: 'assets/img/kategori_dizi_son_eklenenler.webp',
     desc: 'Sitemize en son eklenen en yeni 6 dizi.',
     key: 'son-eklenenler-dizi'
   },
   {
     id: 'cat-dizi-basyapit',
     title: 'Kült & Başyapıtlar',
-    poster: 'assets/img/kategori_kult_basyapitlar.webp',
+    poster: 'assets/img/kategori_dizi_kult_basyapitlar.webp',
     desc: 'Tüm zamanların en yüksek puanlı, unutulmaz ve ödüllü başyapıt dizileri.',
     key: 'dizi-basyapit'
   },
   {
     id: 'cat-dizi-dram-romantik',
     title: 'Dram & Romantik',
-    poster: 'assets/img/kategori_dram_romantik.webp',
+    poster: 'assets/img/kategori_dizi_dram_romantik.webp',
     desc: 'Duygusal derinlik, tutkulu aşklar, kalp kıran sırlar ve unutulmaz insan hikayeleri.',
     key: 'dizi-dram-romantik'
   },
   {
     id: 'cat-dizi-gerilim',
     title: 'Gerilim & Korku',
-    poster: 'assets/img/kategori_gerilim_korku.webp',
+    poster: 'assets/img/kategori_dizi_gerilim_korku.webp',
     desc: 'Zihin zorlayan gizemler, karanlık komplolar ve tüyler ürpertici sırlar.',
     key: 'dizi-gerilim'
   }
 ];
 
-let currentContentMode = 'film'; // 'film' veya 'dizi'
+const ANIME_CATEGORIES = [
+  {
+    id: 'cat-anime-aksiyon-shonen',
+    title: 'Aksiyon & Shonen',
+    poster: 'assets/img/kategori_anime_aksiyon_shonen.webp',
+    desc: 'Destansı düellolar, yüksek tempolu savaşlar ve sınırları aşan kahramanlar.',
+    key: 'anime-aksiyon-shonen'
+  },
+  {
+    id: 'cat-anime-fantastik-isekai',
+    title: 'Fantastik & Isekai',
+    poster: 'assets/img/kategori_anime_fantastik_isekai.webp',
+    desc: 'Büyülü dünyalar, paralel evrenler ve fantastik macera animeleri.',
+    key: 'anime-fantastik-isekai'
+  },
+  {
+    id: 'cat-anime-gizem-gerilim',
+    title: 'Gizem & Gerilim',
+    poster: 'assets/img/kategori_anime_gizem_gerilim.webp',
+    desc: 'Zihin zorlayan psikolojik gerilimler, dedektiflik ve karanlık sırlar.',
+    key: 'anime-gizem-gerilim'
+  },
+  {
+    id: 'cat-son-eklenenler-anime',
+    title: 'Son Eklenenler',
+    poster: 'assets/img/kategori_anime_son_eklenenler.webp',
+    desc: 'Sitemize en son eklenen en yeni animeler.',
+    key: 'son-eklenenler-anime'
+  },
+  {
+    id: 'cat-anime-kult-efsaneler',
+    title: 'Kült & Efsaneler',
+    poster: 'assets/img/kategori_anime_kult_efsaneler.webp',
+    desc: 'Zamansız anime başyapıtları, efsanevi seriler ve ödüllü klasikler.',
+    key: 'anime-kult-efsaneler'
+  },
+  {
+    id: 'cat-anime-bilim-kurgu-mecha',
+    title: 'Bilim Kurgu & Mecha',
+    poster: 'assets/img/kategori_anime_bilim_kurgu_mecha.webp',
+    desc: 'Fütüristik siberpunk evrenler, mecha savaşları ve uzay destanları.',
+    key: 'anime-bilim-kurgu-mecha'
+  },
+  {
+    id: 'cat-anime-dram-romantik',
+    title: 'Dram & Romantik',
+    poster: 'assets/img/kategori_anime_dram_romantik.webp',
+    desc: 'Kalbe dokunan duygusal hikayeler ve unutulmaz romantik animeler.',
+    key: 'anime-dram-romantik'
+  }
+];
+
+let currentContentMode = 'film'; // 'film' | 'anime' | 'dizi'
 let seriesCategories = [];
+let animeCategories = [];
 
 let allContent = [];
 let categories = [];
@@ -8307,7 +8360,7 @@ function initApp() {
           if (KNOWN_MOVIE_IDS.has(item.id)) return;
           const tags = ((item.searchTags || '') + ' ' + (item.title || '') + ' ' + (item.desc || '')).toLowerCase();
           let ok = false;
-          if (cat.key === 'animasyon') ok = tags.includes('animasyon') || tags.includes('anime');
+          if (cat.key === 'animasyon') ok = tags.includes('animasyon') || (tags.includes('anime') && !item.isAnime);
           else if (cat.key === 'turk-filmleri') ok = tags.includes('türk filmi') || tags.includes('yerli sinema');
           else if (cat.key === 'belgesel') ok = tags.includes('belgesel');
           else if (cat.key === 'gerilim-korku') ok = tags.includes('gerilim') || tags.includes('korku');
@@ -8331,7 +8384,55 @@ function initApp() {
     });
 
     // Kategorileri allContent'e ekleyelim ki arama ve detay modalı bulabilsin
-    allContent = [...allContent, ...categories, ...seriesCategories];
+    const animePool = [...DB.series, ...DB.movies].filter(item => {
+      if (!item || item.showOnlyInOrbital || (item.id && item.id.includes('-single')) || item.isCategory) return false;
+      const tags = ((item.searchTags || '') + ' ' + (item.title || '') + ' ' + (item.desc || '')).toLowerCase();
+      return !!(item.isAnime || tags.includes('anime'));
+    });
+
+    const ANIME_CATEGORY_IDS = {
+      'son-eklenenler-anime': [],
+      'anime-aksiyon-shonen': [],
+      'anime-fantastik-isekai': [],
+      'anime-gizem-gerilim': [],
+      'anime-kult-efsaneler': [],
+      'anime-bilim-kurgu-mecha': [],
+      'anime-dram-romantik': []
+    };
+
+    animeCategories = ANIME_CATEGORIES.map(cat => {
+      const curated = ANIME_CATEGORY_IDS[cat.key] || [];
+      let matches = curated.map(id => animePool.find(a => a.id === id)).filter(Boolean);
+
+      if (cat.key === 'son-eklenenler-anime') {
+        animePool.forEach(item => {
+          if (!matches.some(m => m.id === item.id)) matches.push(item);
+        });
+      } else {
+        animePool.forEach(item => {
+          const tags = ((item.searchTags || '') + ' ' + (item.title || '') + ' ' + (item.desc || '')).toLowerCase();
+          let ok = false;
+          if (cat.key === 'anime-aksiyon-shonen') ok = tags.includes('aksiyon') || tags.includes('shonen') || tags.includes('macera');
+          else if (cat.key === 'anime-fantastik-isekai') ok = tags.includes('fantastik') || tags.includes('isekai') || tags.includes('büyü');
+          else if (cat.key === 'anime-gizem-gerilim') ok = tags.includes('gizem') || tags.includes('gerilim') || tags.includes('psikolojik') || tags.includes('korku');
+          else if (cat.key === 'anime-kult-efsaneler') ok = tags.includes('başyapıt') || tags.includes('efsane') || tags.includes('klasik') || tags.includes('ghibli');
+          else if (cat.key === 'anime-bilim-kurgu-mecha') ok = tags.includes('bilim kurgu') || tags.includes('mecha') || tags.includes('siberpunk') || tags.includes('uzay');
+          else if (cat.key === 'anime-dram-romantik') ok = tags.includes('dram') || tags.includes('romantik');
+          if (ok && !matches.some(m => m.id === item.id)) matches.push(item);
+        });
+      }
+
+      return {
+        id: cat.id,
+        title: cat.title,
+        poster: cat.poster,
+        desc: cat.desc,
+        isCategory: true,
+        collection: matches
+      };
+    });
+
+    allContent = [...allContent, ...categories, ...animeCategories, ...seriesCategories];
     
     // DONME DOLAPTA ARTIK SADECE KULLANICININ ISTEDIGI 10 FILM (Tam sirali ve eksiksiz!)
     const orbitalOrder = [
@@ -9048,26 +9149,39 @@ function renderContent() {
   if (!content) return;
 
   const isFilm = currentContentMode === 'film';
+  const isAnime = currentContentMode === 'anime';
+  const isDizi = currentContentMode === 'dizi';
+  const isAnimeTagged = (item) => !!(item && (item.isAnime || ((item.searchTags || '').toLowerCase().includes('anime'))));
 
-  // 1. Film Modu Ham Listeleri
-  const rawCollections = filteredContent.filter(item => (item.isCollection) && !item.isSeries && !item.isCategory);
+  // 1. Film Modu Ham Listeleri (anime işaretli özel animeler ayrılır)
+  const rawCollections = filteredContent.filter(item => item.isCollection && !item.isSeries && !item.isCategory && !item.isAnime);
   const rawSingles = filteredContent
-    .filter(item => !(item.isCollection || item.isSeries || item.showOnlyInOrbital || item.isCategory))
+    .filter(item => !(item.isCollection || item.isSeries || item.showOnlyInOrbital || item.isCategory || item.isAnime))
     .sort((a, b) => getMovieViews(b.id) - getMovieViews(a.id));
 
   // 2. Dizi Modu Ham Listeleri (Final Yapmış & Devam Eden)
   const rawFinalSeries = filteredContent
-    .filter(item => item.isSeries && (item.isFinal || item.status === 'final') && !item.isCategory)
+    .filter(item => item.isSeries && !item.isAnime && (item.isFinal || item.status === 'final') && !item.isCategory)
     .sort((a, b) => getMovieViews(b.id) - getMovieViews(a.id));
   const rawOngoingSeries = filteredContent
-    .filter(item => item.isSeries && (!item.isFinal && item.status !== 'final') && !item.isCategory)
+    .filter(item => item.isSeries && !item.isAnime && (!item.isFinal && item.status !== 'final') && !item.isCategory)
+    .sort((a, b) => getMovieViews(b.id) - getMovieViews(a.id));
+
+  // 3. Anime Modu Ham Listeleri (Anime Diziler & Anime Filmler)
+  const rawAnimeSeries = filteredContent
+    .filter(item => item.isSeries && isAnimeTagged(item) && !item.isCategory)
+    .sort((a, b) => getMovieViews(b.id) - getMovieViews(a.id));
+  const rawAnimeMovies = filteredContent
+    .filter(item => !item.isSeries && !item.showOnlyInOrbital && !item.isCategory && isAnimeTagged(item))
     .sort((a, b) => getMovieViews(b.id) - getMovieViews(a.id));
 
   // Yıl Filtreleri Uygulanmış Listeler
   const collections = col1YearFilter === 'all' ? rawCollections : rawCollections.filter(item => matchItemYear(item, col1YearFilter));
   const finalSeries = col1YearFilter === 'all' ? rawFinalSeries : rawFinalSeries.filter(item => matchItemYear(item, col1YearFilter));
+  const animeSeriesList = col1YearFilter === 'all' ? rawAnimeSeries : rawAnimeSeries.filter(item => matchItemYear(item, col1YearFilter));
   const singles = col2YearFilter === 'all' ? rawSingles : rawSingles.filter(item => matchItemYear(item, col2YearFilter));
   const ongoingSeries = col2YearFilter === 'all' ? rawOngoingSeries : rawOngoingSeries.filter(item => matchItemYear(item, col2YearFilter));
+  const animeMoviesList = col2YearFilter === 'all' ? rawAnimeMovies : rawAnimeMovies.filter(item => matchItemYear(item, col2YearFilter));
 
   // Kart HTML oluşturucu yardımcı fonksiyon
   window.prewarmStream = function(url) {
@@ -9122,7 +9236,7 @@ function renderContent() {
   };
 
   const isFiltered = filteredContent.length !== allContent.length;
-  const activeCategories = isFilm ? categories : seriesCategories;
+  const activeCategories = isFilm ? categories : (isAnime ? animeCategories : seriesCategories);
 
   const categoriesHtml = !isFiltered ? `
     <div class="category-section">
@@ -9131,7 +9245,11 @@ function renderContent() {
           FİLM KATEGORİLERİ
         </button>
         <div class="category-header-line"></div>
-        <button class="mode-switch-btn ${!isFilm ? 'active' : ''}" id="btn-mode-dizi" onclick="switchContentMode('dizi')" title="Dizi Kategorileri">
+        <button class="mode-switch-btn mode-anime ${isAnime ? 'active' : ''}" id="btn-mode-anime" onclick="switchContentMode('anime')" title="Anime Kategorileri">
+          ANİME KATEGORİLERİ
+        </button>
+        <div class="category-header-line"></div>
+        <button class="mode-switch-btn ${isDizi ? 'active' : ''}" id="btn-mode-dizi" onclick="switchContentMode('dizi')" title="Dizi Kategorileri">
           DİZİ KATEGORİLERİ
         </button>
       </div>
@@ -9141,16 +9259,17 @@ function renderContent() {
     </div>
   ` : '';
 
-  const col1Title = isFilm ? 'SERİ FİLMLER & KOLEKSİYONLAR' : 'FİNAL YAPMIŞ DİZİLER';
-  const col2Title = isFilm ? 'TEKLİ FİLMLER' : 'DEVAM EDEN DİZİLER';
-  const col1List = isFilm ? collections : finalSeries;
-  const col2List = isFilm ? singles : ongoingSeries;
+  const yearLabelText = (yr) => yr === 'pre' ? '2023 öncesine ait' : `${yr} yılı`;
+  const col1Title = isFilm ? 'SERİ FİLMLER & KOLEKSİYONLAR' : (isAnime ? 'ANİME DİZİLERİ' : 'FİNAL YAPMIŞ DİZİLER');
+  const col2Title = isFilm ? 'TEKLİ FİLMLER' : (isAnime ? 'ANİME FİLMLERİ' : 'DEVAM EDEN DİZİLER');
+  const col1List = isFilm ? collections : (isAnime ? animeSeriesList : finalSeries);
+  const col2List = isFilm ? singles : (isAnime ? animeMoviesList : ongoingSeries);
   const col1Empty = col1YearFilter === 'all'
-    ? (isFilm ? 'Seri film bulunamadı.' : 'Final yapmış dizi bulunamadı.')
-    : (isFilm ? `${col1YearFilter === 'pre' ? '2023 öncesine ait' : col1YearFilter + ' yılı'} seri film bulunamadı.` : `${col1YearFilter === 'pre' ? '2023 öncesine ait' : col1YearFilter + ' yılı'} final yapmış dizi bulunamadı.`);
+    ? (isFilm ? 'Seri film bulunamadı.' : (isAnime ? 'Yakında yeni anime dizileri eklenecek.' : 'Final yapmış dizi bulunamadı.'))
+    : (isFilm ? `${yearLabelText(col1YearFilter)} seri film bulunamadı.` : (isAnime ? `${yearLabelText(col1YearFilter)} anime dizisi bulunamadı.` : `${yearLabelText(col1YearFilter)} final yapmış dizi bulunamadı.`));
   const col2Empty = col2YearFilter === 'all'
-    ? (isFilm ? 'Tekli film bulunamadı.' : 'Devam eden dizi bulunamadı.')
-    : (isFilm ? `${col2YearFilter === 'pre' ? '2023 öncesine ait' : col2YearFilter + ' yılı'} tekli film bulunamadı.` : `${col2YearFilter === 'pre' ? '2023 öncesine ait' : col2YearFilter + ' yılı'} devam eden dizi bulunamadı.`);
+    ? (isFilm ? 'Tekli film bulunamadı.' : (isAnime ? 'Yakında yeni anime filmleri eklenecek.' : 'Devam eden dizi bulunamadı.'))
+    : (isFilm ? `${yearLabelText(col2YearFilter)} tekli film bulunamadı.` : (isAnime ? `${yearLabelText(col2YearFilter)} anime filmi bulunamadı.` : `${yearLabelText(col2YearFilter)} devam eden dizi bulunamadı.`));
 
   content.innerHTML = `
     ${categoriesHtml}
@@ -9372,9 +9491,9 @@ function setupSearch() {
             (item.file && !item.file.includes('ID') && !item.file.includes('coming') && !item.file.includes('COMING')) ||
             (item.fileSub && !item.fileSub.includes('ID') && !item.fileSub.includes('coming') && !item.fileSub.includes('COMING'))
           );
-          const isUpcoming = !isColl && !hasStream;
-          const ratingText = isUpcoming ? 'Yakında' : (item.rating ? `⭐ <span>${item.rating}</span>` : '⭐ 8.0');
-          const typeText = isSeriesItem ? 'Dizi' : (item.isCollection ? 'Seri' : 'Film');
+          const isUpcoming = !isColl && !item.isCategory && !hasStream;
+          const ratingText = item.isCategory ? 'Kategori' : (isUpcoming ? 'Yakında' : (item.rating ? `⭐ <span>${item.rating}</span>` : '⭐ 8.0'));
+          const typeText = item.isCategory ? 'Kategori' : (isSeriesItem ? 'Dizi' : (item.isCollection ? 'Seri' : 'Film'));
           return `
             <div class="search-result-item" onclick="handleSuggestionClick('${item.id}')">
               <img src="${item.poster}" alt="">

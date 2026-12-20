@@ -1592,6 +1592,7 @@ body {
     width: 100%;
     margin-bottom: 25px;
     position: relative;
+    scroll-margin-top: 90px;
 }
 
 .mode-switch-btn {
@@ -1627,6 +1628,18 @@ body {
     background: rgba(255, 15, 35, 0.05);
 }
 
+.mode-switch-btn.mode-anime:hover {
+    color: #f3e8ff;
+    text-shadow: 0 0 15px rgba(168, 85, 247, 0.45);
+    background: rgba(168, 85, 247, 0.06);
+}
+
+.mode-switch-btn.mode-anime.active {
+    color: #ffffff;
+    text-shadow: 0 0 20px rgba(168, 85, 247, 0.7);
+    background: rgba(168, 85, 247, 0.12);
+}
+
 .mode-switch-btn::after {
     content: '';
     position: absolute;
@@ -1642,6 +1655,11 @@ body {
     transition: all 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
+.mode-switch-btn.mode-anime::after {
+    background: #a855f7;
+    box-shadow: 0 0 16px #a855f7, 0 0 28px rgba(168, 85, 247, 0.55);
+}
+
 .mode-switch-btn.active::after {
     opacity: 1;
     transform: scaleX(1);
@@ -1649,9 +1667,10 @@ body {
 
 .category-header-line {
     flex-grow: 1;
+    min-width: 16px;
     height: 1px;
-    background: linear-gradient(to right, rgba(255, 15, 35, 0.35), rgba(255, 255, 255, 0.08), rgba(255, 15, 35, 0.35));
-    margin: 0 25px;
+    background: linear-gradient(to right, rgba(255, 15, 35, 0.35), rgba(168, 85, 247, 0.28), rgba(255, 15, 35, 0.35));
+    margin: 0 16px;
 }
 
 /* TV SERIES POSTER BADGES (Final Yaptı & Sezon Bilgisi) */
@@ -1717,13 +1736,40 @@ body {
 }
 
 @media (max-width: 768px) {
+    .category-header-row {
+        gap: 6px;
+        flex-wrap: nowrap;
+        overflow: visible;
+    }
     .mode-switch-btn {
-        font-size: 11px;
-        letter-spacing: 1.5px;
-        padding: 6px 10px;
+        font-size: 9.5px;
+        letter-spacing: 0.45px;
+        padding: 7px 6px;
+        white-space: nowrap;
+        justify-content: center;
+    }
+    .mode-switch-btn::after {
+        left: 6px;
+        right: 6px;
+        bottom: -2px;
     }
     .category-header-line {
-        margin: 0 10px;
+        margin: 0 3px;
+        min-width: 4px;
+    }
+}
+
+@media (max-width: 480px) {
+    .category-header-row {
+        gap: 4px;
+    }
+    .mode-switch-btn {
+        font-size: 8.5px;
+        letter-spacing: 0.25px;
+        padding: 6px 4px;
+    }
+    .category-header-line {
+        display: none;
     }
 }
 
