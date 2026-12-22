@@ -1905,13 +1905,13 @@ const DB = {
     {
       "id": "mahsun-j-series",
       "title": "Mahsun J",
-      "searchTags": "mahsun j, mahsun karaca, eda akalın, röportaj adam, gain, komedi, dram, başyapıt, türk dizisi, yerli dizi, 2024, 2025",
+      "searchTags": "mahsun j, mahsun karaca, eda akalın, röportaj adam, gain, komedi, dram, türk dizisi, yerli dizi, 2024, 2025",
       "desc": "Mahsun, İstanbul'da borç batağında yaşayan bir motokuryedir. Hayatında bir çıkış yolu ararken tesadüfen keşfettiği en büyük yeteneğini kullanarak jigolo olmaya karar verir; menajerliğini ise başarısız bir reklamcı olan arkadaşı Leyla üstlenir.",
       "poster": "assets/img/series/mahsun_j_main.webp",
       "trailer": "https://www.youtube.com/watch?v=kE26AzgmQu8",
       "year": "2024–2025",
       "match": "98%",
-      "meta": "3 Sezon (22 Bölüm) • HD & 1080p",
+      "meta": "2 Sezon + Özel Bölüm (22 Bölüm) • HD & 1080p",
       "rating": "7.8",
       "highlights": "Mahsun Karaca ve Eda Akalın başrolleriyle GAİN'in sevilen yerli komedi fenomeni — tüm sezonlar ve özel bölüm.",
       "isFinal": true,
@@ -2184,9 +2184,9 @@ const DB = {
       "meta": "1. Sezon (8 Bölüm) • 4K UHD",
       "rating": "8.9",
       "highlights": "Muhammed Ali'nin ailesinin onayladığı ilk resmi senaryolu dizi; Jaalen Best ve Ben Watkins imzalı efsanevi bir zafer öyküsü.",
-      "status": "final",
+      "status": "ongoing",
       "isSeries": true,
-      "isFinal": true,
+      "isFinal": false,
       "totalSeasons": 1,
       "currentSeason": 1,
       "seasons": [
@@ -5999,9 +5999,9 @@ const DB = {
       "desc": "Addams Ailesi'nin keskin zekalı ve duygusuz kızı Wednesday Addams, Nevermore Akademisi'ndeki öğrencilik yıllarında kasabayı dehşete düşüren gizemli bir canavar cinayet serisini çözmeye çalışır.",
       "poster": "assets/img/series/wednesday_main.webp",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/130.mp4",
-      "year": "2022 - 2026",
+      "year": "2022 - 2025",
       "match": "96%",
-      "meta": "2 Sezon (2022 - 2026)",
+      "meta": "2 Sezon (2022 - 2025)",
       "rating": "8.1",
       "highlights": "Jenna Ortega'nın ikonik performansıyla Nevermore'un karanlık ve büyüleyici sırları.",
       "isFinal": false,
@@ -6563,7 +6563,7 @@ const DB = {
       "file": "https://six-easily-proceeds-framed.trycloudflare.com/stream/131.mp4",
       "fileSub": "https://six-easily-proceeds-framed.trycloudflare.com/stream/139.mp4",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/130.mp4",
-      "searchTags": "bir minecraft filmi, a minecraft movie, minecraft, animasyon, macera, fantastik, komedi, jack black, jason momoa, tr dublaj, 2025",
+      "searchTags": "bir minecraft filmi, a minecraft movie, minecraft, aksiyon, macera, fantastik, komedi, aile, jack black, jason momoa, tr dublaj, 2025",
       "desc": "Dört uyumsuz karakter gizemli bir portaldan Overworld'e çekilir. Evlerine dönebilmek için bu blok dünyada hayatta kalmalı ve usta madenci Steve ile birlikte destansı bir maceraya atılmalıdır.",
       "year": "2025",
       "match": "97%",
@@ -6574,12 +6574,15 @@ const DB = {
     },
     {
       "id": "the-wampire-hunter-movie",
-      "title": "The Vampire Hunter",
+      "title": "Vampire Hunter D: Bloodlust",
       "poster": "assets/img/thewampirehunter.webp",
       "file": "https://archive.org/embed/vampire-hunter-d-bloodlust_202605",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/119.mp4",
-      "searchTags": "the vampire hunter, vampir avcısı, aksiyon, macera, korku, fantastik, 2024",
-      "isNew": true
+      "searchTags": "vampire hunter d, bloodlust, the vampire hunter, vampir avcısı, anime, animasyon, aksiyon, macera, korku, fantastik, 2000",
+      "isNew": true,
+      "year": "2000",
+      "isAnime": true,
+      "desc": "Yarı vampir avcı D, bir vampir soylusu tarafından kaçırılan genç bir kadını bulmak için tutulur; rakip ödül avcıları da aynı izin peşindedir."
     },
     {
       "id": "saftirik-greg-movie",
@@ -6587,8 +6590,9 @@ const DB = {
       "poster": "assets/img/saftirikgrekinmaceraları.webp",
       "file": "https://six-easily-proceeds-framed.trycloudflare.com/stream/19.mp4",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/111.mp4",
-      "searchTags": "saftirik greg'in maceraları, saftirik, greg, animasyon, komedi, aile, 2024",
-      "isNew": true
+      "searchTags": "saftirik greg'in maceraları, saftirik greg'in günlüğü, türünün son örneği, saftirik, greg, animasyon, komedi, aile, 2025",
+      "isNew": true,
+      "year": "2025"
     },
     {
       "id": "ancak-ruyada-olur-movie",
@@ -6596,8 +6600,9 @@ const DB = {
       "poster": "assets/img/ancakrüyadaolur.webp",
       "file": "https://six-easily-proceeds-framed.trycloudflare.com/stream/12.mp4",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/79.mp4",
-      "searchTags": "ancak rüyada olur, rüyalar diyarında, in your dreams, komedi, romantik, dram, 2024",
-      "isNew": true
+      "searchTags": "ancak rüyada olur, rüyalar diyarında, in your dreams, animasyon, fantastik, komedi, aile, 2025",
+      "isNew": true,
+      "year": "2025"
     },
     {
       "id": "the-twits-movie",
@@ -6606,7 +6611,8 @@ const DB = {
       "file": "https://six-easily-proceeds-framed.trycloudflare.com/stream/14.mp4",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/118.mp4",
       "searchTags": "the twits, twits, belalılar, animasyon, komedi, roald dahl, netflix, 2025",
-      "isNew": true
+      "isNew": true,
+      "year": "2025"
     },
     {
       "id": "karaya-movie",
@@ -6614,9 +6620,10 @@ const DB = {
       "poster": "assets/img/kayara.webp",
       "file": "https://six-easily-proceeds-framed.trycloudflare.com/stream/39.mp4",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/106.mp4",
-      "searchTags": "kayara, karaya, macera, aksiyon, deniz, 2024",
+      "searchTags": "kayara, karaya, inka, animasyon, macera, aile, 2025",
       "isNew": true,
-      "isYoutube": false
+      "isYoutube": false,
+      "year": "2025"
     },
     {
       "id": "stitch-head-movie",
@@ -6624,8 +6631,9 @@ const DB = {
       "poster": "assets/img/Stitchhead.webp",
       "file": "https://six-easily-proceeds-framed.trycloudflare.com/stream/32.mp4",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/112.mp4",
-      "searchTags": "stitch head, stitchhead, canavarcıklar, animasyon, macera, korku, komedi, 2024",
-      "isNew": true
+      "searchTags": "stitch head, stitchhead, canavarcıklar, animasyon, macera, komedi, aile, 2025",
+      "isNew": true,
+      "year": "2025"
     },
     {
       "id": "sarkici-balina-movie",
@@ -7606,12 +7614,12 @@ const DB = {
     },
     {
       "id": "the-sleeper",
-      "title": "The Sleeper",
+      "title": "Uykucu (The Sleeper)",
       "poster": "assets/img/thesleeper.webp",
       "file": "https://six-easily-proceeds-framed.trycloudflare.com/stream/7.mp4",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/116.mp4",
-      "searchTags": "the sleeper, uykucu, uyuyan, türk filmi, aksiyon, gerilim, gizem, çağatay ulusoy",
-      "year": "2024",
+      "searchTags": "uykucu, the sleeper, türk filmi, aksiyon, gerilim, gizem, çağatay ulusoy, elçin sangu, can ulkay, 2025",
+      "year": "2025",
       "match": "93%",
       "meta": "4K Ultra HD",
       "rating": "7.8",
@@ -7657,13 +7665,13 @@ const DB = {
       "poster": "assets/img/hayaletfilmler.webp",
       "file": "https://six-easily-proceeds-framed.trycloudflare.com/stream/6.mp4",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/104.mp4",
-      "searchTags": "hayalet filmler, hayalet, belgesel, sinema, tarih, kültür, gizem, turk belgesel",
-      "desc": "Türk sinema tarihinin çekilemeyen, sansüre uğrayan veya kaybolan efsanevi 'hayalet' yapımlarının izini süren gizem dolu ve ufuk açıcı bir sinema belgeseli.",
-      "year": "2024",
+      "searchTags": "hayalet filler, ghost elephants, werner herzog, steve boyes, national geographic, fil, angola, afrika, doğa, belgesel, 2025",
+      "desc": "Doğa bilimci Steve Boyes, Angola'nın yüksek platolarında yaşadığına inandığı gizemli dev fillerin izini sürüyor. Werner Herzog'un yönettiği bir National Geographic belgeseli.",
+      "year": "2025",
       "match": "95%",
       "meta": "Full HD",
       "rating": "8.2",
-      "highlights": "Sinema tarihimizin kaybolmuş ve gün yüzüne çıkmamış gizemli yapıtlarının izinde büyüleyici bir yolculuk.",
+      "highlights": "Werner Herzog'un anlatımıyla Afrika'nın efsanevi hayalet fillerinin peşinde bir yolculuk.",
       "isNew": true,
       "isYoutube": false
     },
@@ -7673,9 +7681,9 @@ const DB = {
       "poster": "assets/img/kpopiblisavıları.webp",
       "file": "https://six-easily-proceeds-framed.trycloudflare.com/stream/40.mp4",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/107.mp4",
-      "searchTags": "kpop iblis avcıları, kpop, iblis, avcıları, demon hunters, animasyon, aksiyon, macera, 2026",
+      "searchTags": "kpop iblis avcıları, kpop, iblis, avcıları, demon hunters, animasyon, müzikal, fantastik, aksiyon, macera, 2025",
       "desc": "Müzik dünyasının parlayan yıldızları olan K-Pop grubu üyelerinin, sahne arkasında dünyayı tehdit eden kötü ruhlar ve iblislerle verdikleri amansız, fantastik ve yüksek enerjili mücadele.",
-      "year": "2026",
+      "year": "2025",
       "match": "96%",
       "meta": "Full HD",
       "rating": "8.0",
