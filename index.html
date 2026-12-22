@@ -232,7 +232,7 @@ const CATEGORIES = [
     id: 'cat-son-eklenenler-film',
     title: 'Son Eklenenler',
     poster: 'assets/img/kategori_son_eklenenler.webp',
-    desc: 'Sitemize en son eklenen en yeni 6 film.',
+    desc: 'Sitemize en son eklenen en yeni filmler.',
     key: 'son-eklenenler-film'
   },
   {
@@ -284,7 +284,7 @@ const SERIES_CATEGORIES = [
     id: 'cat-son-eklenenler-dizi',
     title: 'Son Eklenenler',
     poster: 'assets/img/kategori_dizi_son_eklenenler.webp',
-    desc: 'Sitemize en son eklenen en yeni 6 dizi.',
+    desc: 'Sitemize en son eklenen en yeni diziler.',
     key: 'son-eklenenler-dizi'
   },
   {
@@ -384,6 +384,10 @@ function initApp() {
     if (typeof DB === 'undefined') return;
     allContent = [...DB.movies, ...DB.series];
     
+    // Etiketler virgülle ayrılmış tam kelimelerle eşleşir; açıklamada geçen kelimeler kategori belirlemez
+    const tagSet = item => new Set((item.searchTags || '').split(',').map(t => t.trim().toLocaleLowerCase('tr')));
+    const hasTag = (item, ...names) => { const set = tagSet(item); return names.some(n => set.has(n)); };
+
     const SERIES_CATEGORY_IDS = {
       'son-eklenenler-dizi': [
         'the-walking-dead-series',
@@ -408,7 +412,6 @@ function initApp() {
       'dizi-suc-polisiye': [
         'breaking-bad-series',
         'the-boys-series',
-        'squid-game-series',
         'wednesday-series'
       ],
       'dizi-bilim-kurgu': [
@@ -431,8 +434,7 @@ function initApp() {
         'stranger-things-series',
         'house-of-the-dragon-series',
         'the-last-of-us-series',
-        'arcane-series',
-        'mahsun-j-series'
+        'arcane-series'
       ],
       'dizi-dram-romantik': [
         'the-walking-dead-series',
@@ -442,7 +444,8 @@ function initApp() {
         'the-last-of-us-series',
         'breaking-bad-series',
         'game-of-thrones-series',
-        'house-of-the-dragon-series'
+        'house-of-the-dragon-series',
+        'squid-game-series'
       ],
       'dizi-gerilim': [
         'the-walking-dead-series',
@@ -450,7 +453,9 @@ function initApp() {
         'squid-game-series',
         'dark-series',
         'the-last-of-us-series',
-        'wednesday-series'
+        'wednesday-series',
+        'breaking-bad-series',
+        'chernobyl-series'
       ]
     };
     const KNOWN_SERIES_IDS = new Set(Object.values(SERIES_CATEGORY_IDS).flat());
@@ -463,14 +468,13 @@ function initApp() {
       if (cat.key !== 'son-eklenenler-dizi') {
         DB.series.forEach(item => {
           if (KNOWN_SERIES_IDS.has(item.id)) return;
-          const tags = ((item.searchTags || '') + ' ' + (item.title || '') + ' ' + (item.desc || '')).toLowerCase();
           let ok = false;
-          if (cat.key === 'dizi-aksiyon-macera') ok = tags.includes('aksiyon') || tags.includes('macera');
-          else if (cat.key === 'dizi-suc-polisiye') ok = tags.includes('suç') || tags.includes('polisiye');
-          else if (cat.key === 'dizi-bilim-kurgu') ok = tags.includes('bilim kurgu') || tags.includes('fantastik');
-          else if (cat.key === 'dizi-basyapit') ok = tags.includes('başyapıt');
-          else if (cat.key === 'dizi-dram-romantik') ok = tags.includes('dram') || tags.includes('romantik');
-          else if (cat.key === 'dizi-gerilim') ok = tags.includes('gerilim') || tags.includes('korku');
+          if (cat.key === 'dizi-aksiyon-macera') ok = hasTag(item, 'aksiyon', 'macera');
+          else if (cat.key === 'dizi-suc-polisiye') ok = hasTag(item, 'suç', 'polisiye');
+          else if (cat.key === 'dizi-bilim-kurgu') ok = hasTag(item, 'bilim kurgu', 'fantastik');
+          else if (cat.key === 'dizi-basyapit') ok = hasTag(item, 'başyapıt');
+          else if (cat.key === 'dizi-dram-romantik') ok = hasTag(item, 'dram', 'romantik');
+          else if (cat.key === 'dizi-gerilim') ok = hasTag(item, 'gerilim', 'korku');
           if (ok && !matches.some(m => m.id === item.id)) matches.push(item);
         });
       }
@@ -501,7 +505,6 @@ function initApp() {
       'animasyon': [
         'minyonlar-serisi',
         'cilgin-hirsiz-serisi',
-        'minecraft-filmi-2025',
         'saftirik-greg-movie',
         'ancak-ruyada-olur-movie',
         'the-twits-movie',
@@ -521,8 +524,7 @@ function initApp() {
         'm10',
         'bitirim-karinca-movie',
         'raya-ve-son-ejderha-movie',
-        'kpop-iblis-avilari-movie',
-        'the-wampire-hunter-movie'
+        'kpop-iblis-avilari-movie'
       ],
       'turk-filmleri': [
         'yanyana-movie',
@@ -541,21 +543,24 @@ function initApp() {
         'flight-2012',
         'the-sleeper',
         'the-mongoose-2026',
-        'vahsinin-kalbi-2026',
-        'the-wampire-hunter-movie'
+        'vahsinin-kalbi-2026'
       ],
       'fantastik-bilim-kurgu': [
         'the-odyssey-2026',
         'avatar-ates-ve-kul',
         'm11',
-        'the-wampire-hunter-movie',
         'minecraft-filmi-2025',
         'raya-ve-son-ejderha-movie',
         'kpop-iblis-avilari-movie',
         'm4',
         'm5',
         'super-mario-galaxy-movie',
-        'ancak-ruyada-olur-movie'
+        'ancak-ruyada-olur-movie',
+        'm1',
+        'm3',
+        'mario-movie',
+        'swapped-movie',
+        'bitirim-karinca-movie'
       ],
       'aksiyon': [
         'the-death-of-robin-hood-2026',
@@ -567,8 +572,8 @@ function initApp() {
         'the-sleeper',
         'avatar-ates-ve-kul',
         'the-odyssey-2026',
-        'the-wampire-hunter-movie',
-        'kpop-iblis-avilari-movie'
+        'kpop-iblis-avilari-movie',
+        'minecraft-filmi-2025'
       ]
     };
     const KNOWN_MOVIE_IDS = new Set(Object.values(MOVIE_CATEGORY_IDS).flat());
@@ -576,7 +581,7 @@ function initApp() {
     // Dinamik Film Kategori Oluşturucu (YALNIZCA DB.movies kullanılır, diziler kesinlikle sızamaz)
     categories = CATEGORIES.map(cat => {
       const eligible = DB.movies.filter(item =>
-        !(item.isSeries || item.seasons || item.showOnlyInOrbital || (item.id && item.id.includes('-single')) || item.isCategory)
+        !(item.isSeries || item.isAnime || item.seasons || item.showOnlyInOrbital || (item.id && item.id.includes('-single')) || item.isCategory)
       );
       const curated = MOVIE_CATEGORY_IDS[cat.key] || [];
       let matches = curated.map(id => eligible.find(m => m.id === id)).filter(Boolean);
@@ -584,14 +589,13 @@ function initApp() {
       if (cat.key !== 'son-eklenenler-film') {
         eligible.forEach(item => {
           if (KNOWN_MOVIE_IDS.has(item.id)) return;
-          const tags = ((item.searchTags || '') + ' ' + (item.title || '') + ' ' + (item.desc || '')).toLowerCase();
           let ok = false;
-          if (cat.key === 'animasyon') ok = tags.includes('animasyon') || (tags.includes('anime') && !item.isAnime);
-          else if (cat.key === 'turk-filmleri') ok = tags.includes('türk filmi') || tags.includes('yerli sinema');
-          else if (cat.key === 'belgesel') ok = tags.includes('belgesel');
-          else if (cat.key === 'gerilim-korku') ok = tags.includes('gerilim') || tags.includes('korku');
-          else if (cat.key === 'fantastik-bilim-kurgu') ok = tags.includes('fantastik') || tags.includes('bilim kurgu') || tags.includes('uzay');
-          else if (cat.key === 'aksiyon') ok = tags.includes('aksiyon');
+          if (cat.key === 'animasyon') ok = hasTag(item, 'animasyon');
+          else if (cat.key === 'turk-filmleri') ok = hasTag(item, 'türk filmi', 'yerli sinema', 'türk sineması');
+          else if (cat.key === 'belgesel') ok = hasTag(item, 'belgesel');
+          else if (cat.key === 'gerilim-korku') ok = hasTag(item, 'gerilim', 'korku');
+          else if (cat.key === 'fantastik-bilim-kurgu') ok = hasTag(item, 'fantastik', 'bilim kurgu', 'uzay');
+          else if (cat.key === 'aksiyon') ok = hasTag(item, 'aksiyon');
           if (ok && !matches.some(m => m.id === item.id)) matches.push(item);
         });
       }
@@ -612,8 +616,7 @@ function initApp() {
     // Kategorileri allContent'e ekleyelim ki arama ve detay modalı bulabilsin
     const animePool = [...DB.series, ...DB.movies].filter(item => {
       if (!item || item.showOnlyInOrbital || (item.id && item.id.includes('-single')) || item.isCategory) return false;
-      const tags = ((item.searchTags || '') + ' ' + (item.title || '') + ' ' + (item.desc || '')).toLowerCase();
-      return !!(item.isAnime || tags.includes('anime'));
+      return !!(item.isAnime || hasTag(item, 'anime'));
     });
 
     const ANIME_CATEGORY_IDS = {
@@ -636,14 +639,13 @@ function initApp() {
         });
       } else {
         animePool.forEach(item => {
-          const tags = ((item.searchTags || '') + ' ' + (item.title || '') + ' ' + (item.desc || '')).toLowerCase();
           let ok = false;
-          if (cat.key === 'anime-aksiyon-shonen') ok = tags.includes('aksiyon') || tags.includes('shonen') || tags.includes('macera');
-          else if (cat.key === 'anime-fantastik-isekai') ok = tags.includes('fantastik') || tags.includes('isekai') || tags.includes('büyü');
-          else if (cat.key === 'anime-gizem-gerilim') ok = tags.includes('gizem') || tags.includes('gerilim') || tags.includes('psikolojik') || tags.includes('korku');
-          else if (cat.key === 'anime-kult-efsaneler') ok = tags.includes('başyapıt') || tags.includes('efsane') || tags.includes('klasik') || tags.includes('ghibli');
-          else if (cat.key === 'anime-bilim-kurgu-mecha') ok = tags.includes('bilim kurgu') || tags.includes('mecha') || tags.includes('siberpunk') || tags.includes('uzay');
-          else if (cat.key === 'anime-dram-romantik') ok = tags.includes('dram') || tags.includes('romantik');
+          if (cat.key === 'anime-aksiyon-shonen') ok = hasTag(item, 'aksiyon', 'shonen', 'macera');
+          else if (cat.key === 'anime-fantastik-isekai') ok = hasTag(item, 'fantastik', 'isekai', 'büyü');
+          else if (cat.key === 'anime-gizem-gerilim') ok = hasTag(item, 'gizem', 'gerilim', 'psikolojik', 'korku');
+          else if (cat.key === 'anime-kult-efsaneler') ok = hasTag(item, 'başyapıt', 'efsane', 'klasik', 'ghibli');
+          else if (cat.key === 'anime-bilim-kurgu-mecha') ok = hasTag(item, 'bilim kurgu', 'mecha', 'siberpunk', 'uzay');
+          else if (cat.key === 'anime-dram-romantik') ok = hasTag(item, 'dram', 'romantik');
           if (ok && !matches.some(m => m.id === item.id)) matches.push(item);
         });
       }
@@ -1460,7 +1462,7 @@ function renderContent() {
   const isFiltered = filteredContent.length !== allContent.length;
   // Katalogda anime yokken boş bölümü gösterme; ilk anime eklenince sekme kendiliğinden görünür
   const hasAnime = animeCategories.some(cat => cat.collection.length > 0);
-  const activeCategories = isFilm ? categories : (isAnime ? animeCategories : seriesCategories);
+  const activeCategories = isFilm ? categories : (isAnime ? animeCategories.filter(cat => cat.collection.length > 0) : seriesCategories);
 
   const categoriesHtml = !isFiltered ? `
     <div class="category-section">
