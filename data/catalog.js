@@ -6575,7 +6575,7 @@ const DB = {
     {
       "id": "the-wampire-hunter-movie",
       "title": "Vampire Hunter D: Bloodlust",
-      "poster": "assets/img/thewampirehunter.webp",
+      "poster": "assets/img/vampire_hunter_d_bloodlust.webp",
       "file": "https://archive.org/embed/vampire-hunter-d-bloodlust_202605",
       "trailer": "https://six-easily-proceeds-framed.trycloudflare.com/stream/119.mp4",
       "searchTags": "vampire hunter d, bloodlust, the vampire hunter, vampir avcısı, anime, animasyon, aksiyon, macera, korku, fantastik, 2000",
