@@ -2,8 +2,10 @@
 <html lang="tr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SiomJourney | Sinematik Oynatıcı</title>
+    <meta name="robots" content="noindex">
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -1497,16 +1499,19 @@
     <div class="dock-highlights" id="dock-highlights">✨ highlights</div>
 </div>
 
+<script src="js/stats.js"></script>
 <script>
     /* ─── URL parametrelerini parse et ─── */
     const params     = new URLSearchParams(window.location.search);
+    const movieId    = params.get('id') || '';
     const rawFileParam = params.get('file') || '';
     const initialHostMatch = rawFileParam.match(/https:\/\/[^/]*trycloudflare\.com/);
-    let activeHost   = initialHostMatch ? initialHostMatch[0] : 'https://teach-laden-happy-shaft.trycloudflare.com';
+    let activeHost   = initialHostMatch ? initialHostMatch[0] : '';
 
     function migrateStreamerUrl(u, host) {
         if (!u) return '';
         const h = host || activeHost;
+        if (!h) return u;
         if (u.includes('trycloudflare.com') || u.includes('onrender.com')) {
             return u.replace(/https:\/\/[^/]*(trycloudflare\.com|onrender\.com)/, h);
         }
@@ -1517,11 +1522,8 @@
     let trailerUrl = migrateStreamerUrl(params.get('trailer') || '');
 
     // Fetch dynamic streamer URL from GitHub in the background
-    fetch('https://raw.githubusercontent.com/siomclip/siomclip.github.io/main/streamer_url.txt?t=' + Math.floor(Date.now() / 15000))
-        .then(r => r.text())
-        .then(h => {
-            h = h.trim();
-            if (h && h.startsWith('http') && h !== activeHost) {
+    SiomStats.hostReady.then(h => {
+            if (h && h !== activeHost) {
                 activeHost = h;
                 const oldTarget = (currentLang === 'sub' && fileSubUrl) ? fileSubUrl : fileUrl;
                 fileUrl = migrateStreamerUrl(fileUrl, h);
@@ -1842,8 +1844,11 @@
             v.style.opacity = '1';
             hideScreenLoader();
             fadeOutLoader();
+            streamRetries = 0;
+            if (countedId) SiomStats.countView(countedId);
         };
 
+        const countedId = currentMode === 'movie' ? (currentEpisodeId || movieId) : '';
         // Video gerçekten oynamaya başladığında ve ilk kare üretildiğinde göster
         v.addEventListener('playing', onPlaybackStart);
         v.addEventListener('timeupdate', () => {
@@ -2028,7 +2033,9 @@
         
         container.appendChild(iframe);
         
+        const countedId = currentMode === 'movie' ? (currentEpisodeId || movieId) : '';
         iframe.addEventListener('load', () => {
+            if (countedId) SiomStats.countView(countedId);
             setTimeout(fadeOutLoader, 400);
         }, { once: true });
         setTimeout(fadeOutLoader, 2000);
@@ -2048,16 +2055,17 @@
     }
 
     
+    let streamRetries = 0;
     function showStreamError(url) {
         hideScreenLoader();
         fadeOutLoader();
         container.innerHTML = `
             <div class="stream-error-card">
                 <div class="stream-error-icon">⚠️</div>
-                <h3 class="stream-error-title">Yayın Sunucusuna Bağlanılamadı</h3>
-                <p class="stream-error-desc">Bilgisayarınızdaki yerel yayın sunucusu kapalı olabilir veya tünel adresi henüz eşitlenmemiş olabilir.</p>
+                <h3 class="stream-error-title">Yayın Şu Anda Kullanılamıyor</h3>
+                <p class="stream-error-desc">Yayın sunucusuna geçici olarak ulaşılamıyor. Bu sorun sizin cihazınızdan kaynaklanmıyor.</p>
                 <div class="stream-error-action-hint">
-                    Masaüstünüzdeki <strong>SIOM_YAYINI_BASLAT.bat</strong> dosyasına çift tıklayarak yayını başlatabilirsiniz.
+                    Bağlantı otomatik olarak yeniden denenecek. Dilerseniz daha sonra tekrar gelebilirsiniz.
                 </div>
                 <button class="stream-error-retry-btn" onclick="retryActiveStream()">
                     <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 4V1L8 5l4 4V6c3.31 0 6 2.69 6 6 0 1.01-.25 1.97-.7 2.8l1.46 1.46C19.54 15.03 20 13.57 20 12c0-4.42-3.58-8-8-8zm0 14c-3.31 0-6-2.69-6-6 0-1.01.25-1.97.7-2.8L5.24 7.74C4.46 8.97 4 10.43 4 12c0 4.42 3.58 8 8 8v3l4-4-4-4v3z"/></svg>
@@ -2065,15 +2073,20 @@
                 </button>
             </div>
         `;
+        // Kart hâlâ ekrandaysa 20 sn sonra kendiliğinden yeniden dene (en fazla 10 kez)
+        const card = container.querySelector('.stream-error-card');
+        if (streamRetries < 10) {
+            setTimeout(() => {
+                if (card.isConnected) { streamRetries++; retryActiveStream(); }
+            }, 20000);
+        }
     }
 
     function retryActiveStream() {
         showScreenLoader();
-        fetch('https://raw.githubusercontent.com/siomclip/siomclip.github.io/main/streamer_url.txt?t=' + Date.now())
-            .then(r => r.text())
+        SiomStats.resolveHost()
             .then(h => {
-                h = h.trim();
-                if (h && h.startsWith('http')) {
+                if (h) {
                     activeHost = h;
                     fileUrl = migrateStreamerUrl(fileUrl, h);
                     fileSubUrl = migrateStreamerUrl(fileSubUrl, h);
@@ -2187,139 +2200,6 @@
             l.style.opacity = '0';
             setTimeout(() => { l.style.display = 'none'; }, 220);
         }
-    }
-
-    // ==========================================
-    // KÜRESEL İZLENME SAYACI (GLOBAL MOVIE VIEW COUNTER - PLAYER INTEGRATION)
-    // ==========================================
-    const IM_APP_KEY = "0y2l63w9";
-    const IM_KEY_NAME = "movie_views";
-
-    const DEFAULTS = {
-      "the-wampire-hunter-movie": 0,
-      "saftirik-greg-movie": 0,
-      "ancak-ruyada-olur-movie": 0,
-      "the-twits-movie": 0,
-      "karaya-movie": 0,
-      "stitch-head-movie": 0,
-      "swapped-movie": 0,
-      "m1": 0,
-      "m2f1-single": 0,
-      "m2f2-single": 0,
-      "m3": 0,
-      "m4f1-single": 0,
-      "m4f2-single": 0,
-      "m4f3-single": 0,
-      "m5": 0,
-      "m6f1-single": 0,
-      "m6f2-single": 0,
-      "m7f1-single": 0,
-      "m7f2-single": 0,
-      "m7f3-single": 0,
-      "m7f4-single": 0,
-      "avatar-ates-ve-kul": 0,
-      "mario-movie": 0,
-      "yanyana-movie": 0,
-      "m8f1-single": 0,
-      "m8f2-single": 0,
-      "m9f1-single": 0,
-      "m9f2-single": 0,
-      "m9f3-single": 0,
-      "m9f4-single": 0,
-      "the-sleeper": 0,
-      "bitirim-karinca-movie": 0,
-      "raya-ve-son-ejderha-movie": 0,
-      "hayalet-filmler-movie": 0,
-      "kpop-iblis-avilari-movie": 0,
-      "sadece-sen-movie": 0,
-      "sadece-sen-single": 0,
-      "bizim-icin-sampiyon-movie": 0,
-      "bizim-icin-sampiyon-single": 0,
-      "dag1-single": 0,
-      "dag2-single": 0,
-      "s1e1": 0,
-      "s1e2": 0
-    };
-
-    function getViewsId(id) {
-      if (!id) return '';
-      if (id.endsWith('-movie')) return id.replace('-movie', '-single');
-      if (/^m\df\d$/.test(id)) return id + '-single';
-      return id;
-    }
-
-    function encodeSafeBase64(obj) {
-      const str = JSON.stringify(obj);
-      return btoa(unescape(encodeURIComponent(str)))
-        .replace(/\+/g, '-')
-        .replace(/\//g, '_')
-        .replace(/=/g, '');
-    }
-
-    function decodeSafeBase64(safeBase64) {
-      if (!safeBase64) return {};
-      let base64 = safeBase64.replace(/-/g, '+').replace(/_/g, '/');
-      while (base64.length % 4) {
-        base64 += '=';
-      }
-      try {
-        const decodedStr = decodeURIComponent(escape(atob(base64)));
-        return JSON.parse(decodedStr);
-      } catch (e) {
-        console.error("decodeSafeBase64 error:", e);
-        return {};
-      }
-    }
-
-    function incrementMovieViews(id) {
-      if (!id) return;
-      const targetId = getViewsId(id);
-      const localKey = `siom_views_${targetId}`;
-      
-      // Update local storage first
-      let count = localStorage.getItem(localKey);
-      let parsedLocal = count === null ? (DEFAULTS[targetId] || 0) : parseInt(count, 10);
-      parsedLocal += 1;
-      localStorage.setItem(localKey, parsedLocal.toString());
-
-      // Update cloud and merge
-      fetch(`https://keyvalue.immanuel.co/api/KeyVal/GetValue/${IM_APP_KEY}/${IM_KEY_NAME}`)
-        .then(res => res.json())
-        .then(data => {
-          let dbViews = {};
-          if (data && data !== '""' && data !== 'null') {
-            try {
-              let rawStr = data;
-              if (typeof rawStr === 'string' && rawStr.startsWith('"') && rawStr.endsWith('"')) {
-                rawStr = JSON.parse(rawStr);
-              }
-              dbViews = decodeSafeBase64(rawStr) || {};
-            } catch (e) {}
-          }
-          
-          const currentCloudVal = dbViews[targetId];
-          const parsedVal = (currentCloudVal !== undefined && currentCloudVal !== null && currentCloudVal !== '') ? parseInt(currentCloudVal, 10) : (DEFAULTS[targetId] || 0);
-          dbViews[targetId] = parsedVal + 1;
-          
-          // Re-update local storage with the cloud-merged value to be 100% accurate
-          localStorage.setItem(localKey, dbViews[targetId].toString());
-          
-          const safePayload = encodeSafeBase64(dbViews);
-          fetch(`https://keyvalue.immanuel.co/api/KeyVal/UpdateValue/${IM_APP_KEY}/${IM_KEY_NAME}/${safePayload}`, {
-            method: 'POST'
-          });
-        })
-        .catch(err => console.error("Global increment error in player:", err));
-    }
-
-    // Trigger increment on player load
-    const movieId = params.get('id') || '';
-    if (movieId) {
-      const sessionKey = `siom_played_${movieId}`;
-      if (!sessionStorage.getItem(sessionKey)) {
-        sessionStorage.setItem(sessionKey, 'true');
-        incrementMovieViews(movieId);
-      }
     }
 
     // ==========================================
@@ -2467,7 +2347,7 @@
                      title="${ep.title}">
                     <div class="side-ep-thumbnail">
                         <img src="${ep.poster || season.poster || activeSeriesData.poster || ''}" 
-                             alt="" 
+                             alt="${epNum}. bölüm" loading="lazy"
                              onerror="this.src='https://via.placeholder.com/120x68?text=Bölüm+${epNum}'">
                         <div class="side-ep-play-badge">
                             ${isActive ? `
@@ -2564,11 +2444,6 @@
 
         // Yan panel aktif kart güncelle
         renderEpisodesList();
-
-        // İzlenme artır
-        if (typeof incrementMovieViews === 'function') {
-            incrementMovieViews(ep.id);
-        }
 
         fileUrl = migrateStreamerUrl(ep.file || '');
         fileSubUrl = migrateStreamerUrl(ep.fileSub || '');

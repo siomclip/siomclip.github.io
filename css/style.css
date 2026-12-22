@@ -663,7 +663,7 @@ body {
 }
 .details-modal.active .modal-inner { transform: scale(1); }
 
-.modal-inner h1 {
+.modal-inner h2 {
     font-size: 32px; font-weight: 800; letter-spacing: 5px;
     text-transform: uppercase; color: #fff; margin-bottom: 50px;
     text-align: center; text-shadow: 0 0 20px rgba(255,15,35,0.5);
@@ -1311,7 +1311,7 @@ body {
       border-radius: 20px;
       max-height: 90vh;
   }
-  .modal-inner h1 {
+  .modal-inner h2 {
       font-size: 20px;
       letter-spacing: 2px;
       margin-bottom: 25px;
@@ -1999,5 +1999,36 @@ body {
         max-width: 600px;
         position: static;
         margin-bottom: 20px;
+    }
+}
+
+/* ─── Yalnızca ekran okuyucular için metin ─── */
+.sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Üst üste düzende önce katalog, sonra istek panelleri */
+@media (max-width: 1300px) {
+    .catalog-outer-layout .split-matrix-container {
+        order: -1;
+        flex: 0 0 auto;
+    }
+}
+
+/* Mobil üst bar: arama kutusu ekrana sığsın */
+@media (max-width: 768px) {
+    .nav-left { gap: 10px; flex-shrink: 0; }
+    .logo-s-small { margin-right: 0; }
+    .live-traffic { margin-right: 10px; padding: 5px 10px; }
+    .live-text { display: none; }
+    .nav-right { gap: 8px; min-width: 0; width: auto; }
+    .search-container { min-width: 0; }
+    .search-bar { gap: 8px; box-sizing: border-box; }
+    .search-bar input { width: 100%; min-width: 0; font-size: 16px; }
+    .request-input { font-size: 16px; }
+    .search-results-panel {
+        position: fixed; top: 70px; left: 12px; right: 12px;
+        width: auto; box-sizing: border-box;
     }
 }
