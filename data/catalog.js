@@ -6732,7 +6732,7 @@ const DB = {
       "desc": "No Way Home olaylarının üzerinden dört yıl geçmiştir. Peter Parker, sevdiklerinin hafızasından tamamen silinmiş halde New York sokaklarında tek başına Örümcek-Adam olarak suçla savaşırken, şehirdeki yeni görünmez bir tehditle ve beklenmedik bir fiziksel dönüşümle yüzleşir.",
       "poster": "assets/img/orumcek_adam_yepyeni_bir_gun_2026.webp",
       "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1287.mp4",
-      "file": "",
+      "file": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1289.mp4",
       "fileSub": "",
       "year": "2026",
       "match": "99%",
