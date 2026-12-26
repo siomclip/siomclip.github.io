@@ -35,7 +35,7 @@ const DB = {
               "desc": "Wonder Man 1. Sezon 1. Bölüm.",
               "poster": "assets/img/series/wonder_man_s1.webp",
               "file": "",
-              "fileSub": "",
+              "fileSub": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1295.mp4",
               "isYoutube": false
             },
             {
