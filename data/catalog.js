@@ -6762,7 +6762,7 @@ const DB = {
       "desc": "Öfke Virüsü'nün kırıp geçirdiği Britanya'da Dr. Kelson, dünyadaki dengeyi değiştirebilecek sarsıcı bir ilişki keşfeder. Genç Spike'ın acımasız Sir Jimmy Crystal çetesiyle yolları kesiştiğinde ise kaçışı olmayan bir kabus başlar.",
       "poster": "assets/img/28_yil_sonra_kemik_tapinagi_2026.webp",
       "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1284.mp4",
-      "file": "",
+      "file": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1292.mp4",
       "fileSub": "",
       "year": "2026",
       "match": "96%",
