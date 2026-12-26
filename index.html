@@ -390,6 +390,7 @@ function initApp() {
 
     const SERIES_CATEGORY_IDS = {
       'son-eklenenler-dizi': [
+        'wonder-man-series',
         'the-walking-dead-series',
         'mahsun-j-series',
         'stranger-things-series',
@@ -400,6 +401,7 @@ function initApp() {
         'the-greatest-series'
       ],
       'dizi-aksiyon-macera': [
+        'wonder-man-series',
         'the-walking-dead-series',
         'the-boys-series',
         'game-of-thrones-series',
@@ -415,6 +417,7 @@ function initApp() {
         'wednesday-series'
       ],
       'dizi-bilim-kurgu': [
+        'wonder-man-series',
         'stranger-things-series',
         'dark-series',
         'game-of-thrones-series',
@@ -437,6 +440,7 @@ function initApp() {
         'arcane-series'
       ],
       'dizi-dram-romantik': [
+        'wonder-man-series',
         'the-walking-dead-series',
         'mahsun-j-series',
         'the-greatest-series',
@@ -460,14 +464,14 @@ function initApp() {
     };
     const KNOWN_SERIES_IDS = new Set(Object.values(SERIES_CATEGORY_IDS).flat());
 
-    // Dinamik Dizi Kategori Oluşturucu (YALNIZCA DB.series kullanılır, filmler kesinlikle sızamaz)
+    // Dinamik Dizi Kategori Oluşturucu (YALNIZCA DB.series ve anime olmayanlar kullanılır)
     seriesCategories = SERIES_CATEGORIES.map(cat => {
       const curated = SERIES_CATEGORY_IDS[cat.key] || [];
-      let matches = curated.map(id => DB.series.find(s => s.id === id)).filter(Boolean);
+      let matches = curated.map(id => DB.series.find(s => s.id === id && !s.isAnime)).filter(Boolean);
 
       if (cat.key !== 'son-eklenenler-dizi') {
         DB.series.forEach(item => {
-          if (KNOWN_SERIES_IDS.has(item.id)) return;
+          if (item.isAnime || KNOWN_SERIES_IDS.has(item.id)) return;
           let ok = false;
           if (cat.key === 'dizi-aksiyon-macera') ok = hasTag(item, 'aksiyon', 'macera');
           else if (cat.key === 'dizi-suc-polisiye') ok = hasTag(item, 'suç', 'polisiye');
@@ -491,6 +495,9 @@ function initApp() {
 
     const MOVIE_CATEGORY_IDS = {
       'son-eklenenler-film': [
+        'orumcek-adam-yepyeni-bir-gun-2026',
+        'ciglik-7-2026',
+        '28-yil-sonra-kemik-tapinagi-2026',
         'minyonlar-serisi',
         'the-death-of-robin-hood-2026',
         'flight-2012',
@@ -539,6 +546,8 @@ function initApp() {
         'hayalet-filmler-movie'
       ],
       'gerilim-korku': [
+        'ciglik-7-2026',
+        '28-yil-sonra-kemik-tapinagi-2026',
         'the-death-of-robin-hood-2026',
         'flight-2012',
         'the-sleeper',
@@ -546,6 +555,8 @@ function initApp() {
         'vahsinin-kalbi-2026'
       ],
       'fantastik-bilim-kurgu': [
+        'orumcek-adam-yepyeni-bir-gun-2026',
+        '28-yil-sonra-kemik-tapinagi-2026',
         'the-odyssey-2026',
         'avatar-ates-ve-kul',
         'm11',
@@ -563,6 +574,8 @@ function initApp() {
         'bitirim-karinca-movie'
       ],
       'aksiyon': [
+        'orumcek-adam-yepyeni-bir-gun-2026',
+        '28-yil-sonra-kemik-tapinagi-2026',
         'the-death-of-robin-hood-2026',
         'the-mongoose-2026',
         'vahsinin-kalbi-2026',
@@ -620,12 +633,12 @@ function initApp() {
     });
 
     const ANIME_CATEGORY_IDS = {
-      'son-eklenenler-anime': [],
-      'anime-aksiyon-shonen': [],
-      'anime-fantastik-isekai': [],
-      'anime-gizem-gerilim': [],
+      'son-eklenenler-anime': ['dan-da-dan-series'],
+      'anime-aksiyon-shonen': ['dan-da-dan-series'],
+      'anime-fantastik-isekai': ['dan-da-dan-series'],
+      'anime-gizem-gerilim': ['dan-da-dan-series'],
       'anime-kult-efsaneler': [],
-      'anime-bilim-kurgu-mecha': [],
+      'anime-bilim-kurgu-mecha': ['dan-da-dan-series'],
       'anime-dram-romantik': []
     };
 
@@ -1671,11 +1684,14 @@ function syncModeWithSearch(q) {
   }
   if (!modeBeforeSearch) modeBeforeSearch = currentContentMode;
   const hits = filteredContent.filter(item => !item.isCategory);
-  const hasSeries = hits.some(item => item.isSeries);
-  const hasMovies = hits.some(item => !item.isSeries);
+  const isAnimeHit = (item) => !!(item && (item.isAnime || ((item.searchTags || '').toLowerCase().includes('anime'))));
+  const hasAnime = hits.some(isAnimeHit);
+  const hasSeries = hits.some(item => item.isSeries && !isAnimeHit(item));
+  const hasMovies = hits.some(item => !item.isSeries && !isAnimeHit(item));
   currentContentMode = modeBeforeSearch;
-  if (modeBeforeSearch !== 'dizi' && hasSeries && !hasMovies) currentContentMode = 'dizi';
-  else if (modeBeforeSearch !== 'film' && hasMovies && !hasSeries) currentContentMode = 'film';
+  if (modeBeforeSearch !== 'anime' && hasAnime && !hasSeries && !hasMovies) currentContentMode = 'anime';
+  else if (modeBeforeSearch !== 'dizi' && hasSeries && !hasMovies && !hasAnime) currentContentMode = 'dizi';
+  else if (modeBeforeSearch !== 'film' && hasMovies && !hasSeries && !hasAnime) currentContentMode = 'film';
 }
 
 function setupSearch() {

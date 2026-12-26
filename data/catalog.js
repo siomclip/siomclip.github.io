@@ -3,6 +3,267 @@
 const DB = {
   "series": [
     {
+      "id": "wonder-man-series",
+      "title": "Wonder Man",
+      "searchTags": "wonder man, simon williams, yahya abdul-mateen ii, ben kingsley, trevor slattery, marvel, mcu, disney+, aksiyon, macera, bilim kurgu, fantastik, komedi, dram, mini dizi, final, dublaj, altyazili, 2026",
+      "desc": "Hollywood'un acımasız sahne arkasında kariyer kurmaya çalışan aktör Simon Williams'ın yolu eski dostu Trevor Slattery ile kesişir. İyonik süper güçlere kavuşan Simon, şöhret ve kahramanlık arasında zorlu bir sınava girer.",
+      "poster": "assets/img/series/wonder_man_main.webp",
+      "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1288.mp4",
+      "year": "2026",
+      "match": "97%",
+      "meta": "1 Sezon (8 Bölüm) • 1080p HD",
+      "rating": "7.4",
+      "highlights": "Yahya Abdul-Mateen II ve Ben Kingsley ile 8 bölümlük eksiksiz Marvel Spotlight mini dizisi.",
+      "isFinal": true,
+      "status": "final",
+      "isSeries": true,
+      "totalSeasons": 1,
+      "currentSeason": 1,
+      "seasons": [
+        {
+          "id": "wonder-man-series_s1",
+          "title": "1. Sezon",
+          "seasonNum": 1,
+          "year": "2026",
+          "poster": "assets/img/series/wonder_man_s1.webp",
+          "isSeason": true,
+          "episodes": [
+            {
+              "id": "wonder-man-series_s1e1",
+              "epNum": 1,
+              "title": "1. Bölüm",
+              "desc": "Wonder Man 1. Sezon 1. Bölüm.",
+              "poster": "assets/img/series/wonder_man_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "wonder-man-series_s1e2",
+              "epNum": 2,
+              "title": "2. Bölüm",
+              "desc": "Wonder Man 1. Sezon 2. Bölüm.",
+              "poster": "assets/img/series/wonder_man_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "wonder-man-series_s1e3",
+              "epNum": 3,
+              "title": "3. Bölüm",
+              "desc": "Wonder Man 1. Sezon 3. Bölüm.",
+              "poster": "assets/img/series/wonder_man_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "wonder-man-series_s1e4",
+              "epNum": 4,
+              "title": "4. Bölüm",
+              "desc": "Wonder Man 1. Sezon 4. Bölüm.",
+              "poster": "assets/img/series/wonder_man_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "wonder-man-series_s1e5",
+              "epNum": 5,
+              "title": "5. Bölüm",
+              "desc": "Wonder Man 1. Sezon 5. Bölüm.",
+              "poster": "assets/img/series/wonder_man_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "wonder-man-series_s1e6",
+              "epNum": 6,
+              "title": "6. Bölüm",
+              "desc": "Wonder Man 1. Sezon 6. Bölüm.",
+              "poster": "assets/img/series/wonder_man_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "wonder-man-series_s1e7",
+              "epNum": 7,
+              "title": "7. Bölüm",
+              "desc": "Wonder Man 1. Sezon 7. Bölüm.",
+              "poster": "assets/img/series/wonder_man_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "wonder-man-series_s1e8",
+              "epNum": 8,
+              "title": "8. Bölüm",
+              "desc": "Wonder Man 1. Sezon 8. Bölüm.",
+              "poster": "assets/img/series/wonder_man_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dan-da-dan-series",
+      "title": "Dan Da Dan",
+      "searchTags": "dan da dan, dandadan, momo ayase, okarun, ken takakura, turbo nine, turbo granny, science saru, netflix, anime, aksiyon, shonen, fantastik, bilim kurgu, doğaüstü, gizem, gerilim, komedi, macera, final, dublaj, altyazili, 2024",
+      "desc": "Hayaletlere inanan ama uzaylıları saçma bulan Momo ile uzaylılara inanıp hayaletleri reddeden Okarun, iddiaya girip iki ürkütücü mekâna gittiklerinde ikisinin de gerçek olduğuyla yüzleşir ve olağanüstü doğaüstü güçlerle kaotik bir maceraya sürüklenirler.",
+      "poster": "assets/img/series/dan_da_dan_main.webp",
+      "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1286.mp4",
+      "year": "2024",
+      "match": "98%",
+      "meta": "1 Sezon (12 Bölüm) • 1080p HD",
+      "rating": "8.3",
+      "highlights": "Science SARU imzalı, 12 bölümlük aksiyon, bilim kurgu ve doğaüstü fenomen anime serisi.",
+      "isAnime": true,
+      "isFinal": true,
+      "status": "final",
+      "isSeries": true,
+      "totalSeasons": 1,
+      "currentSeason": 1,
+      "seasons": [
+        {
+          "id": "dan-da-dan-series_s1",
+          "title": "1. Sezon",
+          "seasonNum": 1,
+          "year": "2024",
+          "poster": "assets/img/series/dan_da_dan_s1.webp",
+          "isSeason": true,
+          "episodes": [
+            {
+              "id": "dan-da-dan-series_s1e1",
+              "epNum": 1,
+              "title": "1. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 1. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e2",
+              "epNum": 2,
+              "title": "2. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 2. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e3",
+              "epNum": 3,
+              "title": "3. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 3. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e4",
+              "epNum": 4,
+              "title": "4. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 4. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e5",
+              "epNum": 5,
+              "title": "5. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 5. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e6",
+              "epNum": 6,
+              "title": "6. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 6. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e7",
+              "epNum": 7,
+              "title": "7. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 7. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e8",
+              "epNum": 8,
+              "title": "8. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 8. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e9",
+              "epNum": 9,
+              "title": "9. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 9. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e10",
+              "epNum": 10,
+              "title": "10. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 10. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e11",
+              "epNum": 11,
+              "title": "11. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 11. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            },
+            {
+              "id": "dan-da-dan-series_s1e12",
+              "epNum": 12,
+              "title": "12. Bölüm",
+              "desc": "Dan Da Dan 1. Sezon 12. Bölüm.",
+              "poster": "assets/img/series/dan_da_dan_s1.webp",
+              "file": "",
+              "fileSub": "",
+              "isYoutube": false
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "the-walking-dead-series",
       "title": "The Walking Dead",
       "searchTags": "the walking dead, twd, rick grimes, daryl dixon, negan, michonne, carol, norman reedus, jeffrey dean morgan, korku, gerilim, dram, aksiyon, başyapıt, zombi, dublaj, altyazili, 2010, 2022",
@@ -6464,6 +6725,51 @@ const DB = {
     }
   ],
   "movies": [
+    {
+      "id": "orumcek-adam-yepyeni-bir-gun-2026",
+      "title": "Örümcek-Adam: Yepyeni Bir Gün (Spider-Man: Brand New Day - 2026)",
+      "searchTags": "örümcek adam yepyeni bir gün, orumcek adam yepyeni bir gun, spider-man brand new day, spiderman, marvel, mcu, tom holland, zendaya, sadie sink, jon bernthal, mark ruffalo, aksiyon, macera, fantastik, bilim kurgu, 2026, dublaj, altyazili",
+      "desc": "No Way Home olaylarının üzerinden dört yıl geçmiştir. Peter Parker, sevdiklerinin hafızasından tamamen silinmiş halde New York sokaklarında tek başına Örümcek-Adam olarak suçla savaşırken, şehirdeki yeni görünmez bir tehditle ve beklenmedik bir fiziksel dönüşümle yüzleşir.",
+      "poster": "assets/img/orumcek_adam_yepyeni_bir_gun_2026.webp",
+      "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1287.mp4",
+      "file": "",
+      "fileSub": "",
+      "year": "2026",
+      "match": "99%",
+      "meta": "145 Dk • 1080p WEB-DL",
+      "rating": "7.8",
+      "highlights": "2026'nın dünya çapında 2 milyar doları aşan gişe lideri; Tom Holland, Jon Bernthal, Mark Ruffalo ve Sadie Sink aynı macerada."
+    },
+    {
+      "id": "ciglik-7-2026",
+      "title": "Çığlık 7 (Scream 7 - 2026)",
+      "searchTags": "çığlık 7, ciglik 7, scream 7, scream, ghostface, neve campbell, courteney cox, isabel may, matthew lillard, david arquette, kevin williamson, korku, gerilim, gizem, 2026, dublaj, altyazili",
+      "desc": "Yıllar sonra yeni bir kasabada sakin bir hayat kurmaya çalışan Sidney Prescott, yeni bir Ghostface katilinin ortaya çıkmasıyla geçmişindeki kabusla tekrar yüzleşir. Üstelik bu kez hedefte doğrudan kendi kızı Tatum vardır.",
+      "poster": "assets/img/ciglik_7_2026.webp",
+      "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1285.mp4",
+      "file": "",
+      "fileSub": "",
+      "year": "2026",
+      "match": "95%",
+      "meta": "114 Dk • 1080p WEB-DL",
+      "rating": "6.4",
+      "highlights": "Kevin Williamson yönetiminde, Neve Campbell ve Courteney Cox'u buluşturan 214 milyon dolar gişeli efsane geri dönüş."
+    },
+    {
+      "id": "28-yil-sonra-kemik-tapinagi-2026",
+      "title": "28 Yıl Sonra: Kemik Tapınağı (28 Years Later: The Bone Temple - 2026)",
+      "searchTags": "28 yıl sonra kemik tapınağı, 28 yil sonra kemik tapinagi, 28 years later the bone temple, 28 days later, ralph fiennes, jack o'connell, alfie williams, nia dacosta, alex garland, korku, gerilim, bilim kurgu, aksiyon, 2026, dublaj, altyazili",
+      "desc": "Öfke Virüsü'nün kırıp geçirdiği Britanya'da Dr. Kelson, dünyadaki dengeyi değiştirebilecek sarsıcı bir ilişki keşfeder. Genç Spike'ın acımasız Sir Jimmy Crystal çetesiyle yolları kesiştiğinde ise kaçışı olmayan bir kabus başlar.",
+      "poster": "assets/img/28_yil_sonra_kemik_tapinagi_2026.webp",
+      "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1284.mp4",
+      "file": "",
+      "fileSub": "",
+      "year": "2026",
+      "match": "96%",
+      "meta": "109 Dk • 1080p WEB-DL",
+      "rating": "7.2",
+      "highlights": "Alex Garland kaleminden, Nia DaCosta yönetiminde Ralph Fiennes ve Jack O'Connell başrollü 2026 devam filmi."
+    },
     {
       "id": "the-odyssey-2026",
       "title": "The Odyssey (2026)",
