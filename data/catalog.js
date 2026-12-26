@@ -6748,7 +6748,7 @@ const DB = {
       "poster": "assets/img/ciglik_7_2026.webp",
       "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1285.mp4",
       "file": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1290.mp4",
-      "fileSub": "",
+      "fileSub": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1291.mp4",
       "year": "2026",
       "match": "95%",
       "meta": "114 Dk • 1080p WEB-DL",
