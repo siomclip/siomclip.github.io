@@ -2408,28 +2408,9 @@ window.submitUserRequest = async function(type) {
     btnEl.innerHTML = '<span>Gönderiliyor...</span>';
   }
 
-  const tgText = `🔔 <b>YENİ ${isFilm ? '🎬 FİLM' : '📺 DİZİ'} İSTEĞİ!</b>\n` +
-                 `━━━━━━━━━━━━━━━━━━\n` +
-                 `📌 <b>İstenen:</b> ${val.replace(/</g, '&lt;').replace(/>/g, '&gt;')}\n` +
-                 `⏰ <b>Tarih:</b> ${new Date().toLocaleString('tr-TR')}\n` +
-                 `🌐 <b>Kaynak:</b> SiomCinema İzleyici Paneli\n` +
-                 `━━━━━━━━━━━━━━━━━━`;
-
   try {
-    const token = '9139736297:AAGjYwmFGt6seuMnbb6qaBImVPv3VAii-hY';
-    const chatId = '-1003995387951';
-    const resp = await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: chatId,
-        text: tgText,
-        parse_mode: 'HTML'
-      })
-    });
-
-    const resJson = await resp.json();
-    if (resJson && resJson.ok) {
+    const resJson = await SiomStats.sendRequest(type, val);
+    if (resJson && resJson.success) {
       window._lastRequestSent = Date.now();
       if (inputEl) inputEl.value = '';
       if (feedbackEl) {
@@ -2437,7 +2418,7 @@ window.submitUserRequest = async function(type) {
         feedbackEl.className = 'request-feedback success';
       }
     } else {
-      throw new Error(resJson.description || 'Hata');
+      throw new Error('İstek iletilemedi');
     }
   } catch (err) {
     if (feedbackEl) {

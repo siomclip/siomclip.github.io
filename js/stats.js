@@ -69,6 +69,11 @@ window.SiomStats = (function () {
     countView: (id) => {
       const target = viewsId(id);
       return target ? countOnce('siom_seen_' + target, VIEW_WINDOW, '/api/views/' + encodeURIComponent(target) + '/increment') : Promise.resolve();
-    }
+    },
+    sendRequest: (type, title) => api('/api/request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ type, title })
+    })
   };
 })();
