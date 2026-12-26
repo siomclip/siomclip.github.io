@@ -6747,7 +6747,7 @@ const DB = {
       "desc": "Yıllar sonra yeni bir kasabada sakin bir hayat kurmaya çalışan Sidney Prescott, yeni bir Ghostface katilinin ortaya çıkmasıyla geçmişindeki kabusla tekrar yüzleşir. Üstelik bu kez hedefte doğrudan kendi kızı Tatum vardır.",
       "poster": "assets/img/ciglik_7_2026.webp",
       "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1285.mp4",
-      "file": "",
+      "file": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1290.mp4",
       "fileSub": "",
       "year": "2026",
       "match": "95%",
