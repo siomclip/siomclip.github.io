@@ -6733,7 +6733,7 @@ const DB = {
       "poster": "assets/img/orumcek_adam_yepyeni_bir_gun_2026.webp",
       "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1287.mp4",
       "file": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1289.mp4",
-      "fileSub": "",
+      "fileSub": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1294.mp4",
       "year": "2026",
       "match": "99%",
       "meta": "145 Dk • 1080p WEB-DL",
