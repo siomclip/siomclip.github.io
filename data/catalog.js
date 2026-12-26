@@ -6763,7 +6763,7 @@ const DB = {
       "poster": "assets/img/28_yil_sonra_kemik_tapinagi_2026.webp",
       "trailer": "https://pickup-guest-template-facts.trycloudflare.com/stream/1284.mp4",
       "file": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1292.mp4",
-      "fileSub": "",
+      "fileSub": "https://compaq-glory-demand-disturbed.trycloudflare.com/stream/1293.mp4",
       "year": "2026",
       "match": "96%",
       "meta": "109 Dk • 1080p WEB-DL",
