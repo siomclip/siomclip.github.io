@@ -94,7 +94,7 @@ const DB = {
               "title": "7. Bölüm",
               "desc": "Wonder Man 1. Sezon 7. Bölüm.",
               "poster": "assets/img/series/wonder_man_s1.webp",
-              "file": "",
+              "file": "https://alive-stored-ceramic-content.trycloudflare.com/stream/1308.mp4",
               "fileSub": "https://alive-stored-ceramic-content.trycloudflare.com/stream/1307.mp4",
               "isYoutube": false
             },
