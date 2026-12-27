@@ -146,7 +146,7 @@ const DB = {
               "desc": "Dan Da Dan 1. Sezon 1. Bölüm.",
               "poster": "assets/img/series/dan_da_dan_s1.webp",
               "file": "https://jaguar-theoretical-double-hide.trycloudflare.com/stream/1309.mp4",
-              "fileSub": "",
+              "fileSub": "https://jaguar-theoretical-double-hide.trycloudflare.com/stream/1310.mp4",
               "isYoutube": false
             },
             {
