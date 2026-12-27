@@ -84,7 +84,7 @@ const DB = {
               "title": "6. Bölüm",
               "desc": "Wonder Man 1. Sezon 6. Bölüm.",
               "poster": "assets/img/series/wonder_man_s1.webp",
-              "file": "",
+              "file": "https://alive-stored-ceramic-content.trycloudflare.com/stream/1306.mp4",
               "fileSub": "https://alive-stored-ceramic-content.trycloudflare.com/stream/1305.mp4",
               "isYoutube": false
             },
