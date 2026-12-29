@@ -155,7 +155,7 @@ const DB = {
               "title": "2. Bölüm",
               "desc": "Dan Da Dan 1. Sezon 2. Bölüm.",
               "poster": "assets/img/series/dan_da_dan_s1.webp",
-              "file": "",
+              "file": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1313.mp4",
               "fileSub": "",
               "isYoutube": false
             },
