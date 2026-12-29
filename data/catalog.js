@@ -165,7 +165,7 @@ const DB = {
               "title": "3. Bölüm",
               "desc": "Dan Da Dan 1. Sezon 3. Bölüm.",
               "poster": "assets/img/series/dan_da_dan_s1.webp",
-              "file": "",
+              "file": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1323.mp4",
               "fileSub": "",
               "isYoutube": false
             },
