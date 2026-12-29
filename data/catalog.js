@@ -185,7 +185,7 @@ const DB = {
               "title": "5. Bölüm",
               "desc": "Dan Da Dan 1. Sezon 5. Bölüm.",
               "poster": "assets/img/series/dan_da_dan_s1.webp",
-              "file": "",
+              "file": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1327.mp4",
               "fileSub": "",
               "isYoutube": false
             },
