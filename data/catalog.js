@@ -205,7 +205,7 @@ const DB = {
               "title": "7. Bölüm",
               "desc": "Dan Da Dan 1. Sezon 7. Bölüm.",
               "poster": "assets/img/series/dan_da_dan_s1.webp",
-              "file": "",
+              "file": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1331.mp4",
               "fileSub": "",
               "isYoutube": false
             },
