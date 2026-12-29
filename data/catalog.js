@@ -176,7 +176,7 @@ const DB = {
               "desc": "Dan Da Dan 1. Sezon 4. Bölüm.",
               "poster": "assets/img/series/dan_da_dan_s1.webp",
               "file": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1325.mp4",
-              "fileSub": "",
+              "fileSub": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1326.mp4",
               "isYoutube": false
             },
             {
