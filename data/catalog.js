@@ -6748,7 +6748,7 @@ const DB = {
           "meta": "121 Dk • 1080p",
           "desc": "Genetiği değiştirilmiş bir örümceğin ısırığıyla olağanüstü güçler kazanan lise öğrencisi Peter Parker, 'Büyük güç, büyük sorumluluk getirir' sözünü rehber edinerek Yeşil Cin'e karşı New York'u korumaya başlar.",
           "poster": "assets/img/orumcek_adam_1_2002.webp",
-          "trailer": "",
+          "trailer": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1317.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
@@ -6762,7 +6762,7 @@ const DB = {
           "meta": "127 Dk • 1080p",
           "desc": "Üniversite, iş ve Mary Jane'e duyduğu aşk arasında bocalayan Peter Parker, başarısız bir füzyon deneyi sonucu mekanik kollara kavuşan Doktor Ahtapot şehri tehdit edince yeniden maskesini takmak zorunda kalır.",
           "poster": "assets/img/orumcek_adam_2_2004.webp",
-          "trailer": "",
+          "trailer": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1318.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
@@ -6776,7 +6776,7 @@ const DB = {
           "meta": "139 Dk • 1080p",
           "desc": "Uzaydan gelen siyah bir simbiyot Peter'ın kostümüne bağlanarak içindeki karanlık tarafı uyandırır. Peter hem kendi öfkesiyle hem de Kum Adam, Yeni Cin ve Venom üçlüsüyle savaşmak zorundadır.",
           "poster": "assets/img/orumcek_adam_3_2007.webp",
-          "trailer": "",
+          "trailer": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1319.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
@@ -6790,7 +6790,7 @@ const DB = {
           "meta": "136 Dk • 1080p",
           "desc": "Ailesinin gizemli kayboluşunun izini süren genç Peter Parker, Oscorp laboratuvarında babasının eski ortağı Dr. Curt Connors ile tanışır ve şehri tehdit eden Kertenkele'ye karşı ilk büyük sınavını verir.",
           "poster": "assets/img/inanilmaz_orumcek_adam_2012.webp",
-          "trailer": "",
+          "trailer": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1315.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
@@ -6804,7 +6804,7 @@ const DB = {
           "meta": "141 Dk • 1080p",
           "desc": "New York'un gökdelenleri arasında süzülen Peter Parker, Gwen Stacy ile kurduğu geleceği korumaya çalışırken Electro'nun yükselişi ve eski dostu Harry Osborn'un dönüşüyle Oscorp'un karanlık sırlarıyla yüzleşir.",
           "poster": "assets/img/inanilmaz_orumcek_adam_2_2014.webp",
-          "trailer": "",
+          "trailer": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1316.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
@@ -6818,7 +6818,7 @@ const DB = {
           "meta": "133 Dk • 1080p",
           "desc": "Yenilmezler ile yaşadığı deneyimin ardından Tony Stark'ın gözetiminde Queens'e dönen genç Peter Parker, uzaylı teknolojisiyle silah ticareti yapan Akbaba'yı durdurarak gerçek bir kahraman olduğunu kanıtlamaya çalışır.",
           "poster": "assets/img/orumcek_adam_eve_donus_2017.webp",
-          "trailer": "",
+          "trailer": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1321.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
@@ -6832,7 +6832,7 @@ const DB = {
           "meta": "129 Dk • 1080p",
           "desc": "Endgame sonrası okul arkadaşlarıyla Avrupa gezisine çıkan Peter Parker, Nick Fury'nin çağrısı ve gizemli Mysterio'nun ortaya çıkışıyla kıtayı sarsan Elementals saldırılarının perde arkasını çözmek zorunda kalır.",
           "poster": "assets/img/orumcek_adam_evden_uzakta_2019.webp",
-          "trailer": "",
+          "trailer": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1320.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
@@ -6846,7 +6846,7 @@ const DB = {
           "meta": "148 Dk • 1080p",
           "desc": "Gizli kimliği tüm dünyaya ifşa olan Peter Parker, Doktor Strange'ten yardım ister; ancak ters giden büyü çoklu evrenin kapılarını aralar ve başka evrenlerin en tehlikeli düşmanlarını New York'a getirir.",
           "poster": "assets/img/orumcek_adam_eve_donus_yok_2021.webp",
-          "trailer": "",
+          "trailer": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1322.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
