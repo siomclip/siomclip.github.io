@@ -104,7 +104,7 @@ const DB = {
               "title": "8. Bölüm",
               "desc": "Wonder Man 1. Sezon 8. Bölüm.",
               "poster": "assets/img/series/wonder_man_s1.webp",
-              "file": "",
+              "file": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1312.mp4",
               "fileSub": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1311.mp4",
               "isYoutube": false
             }
