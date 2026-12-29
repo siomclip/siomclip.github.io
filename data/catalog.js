@@ -215,7 +215,7 @@ const DB = {
               "title": "8. Bölüm",
               "desc": "Dan Da Dan 1. Sezon 8. Bölüm.",
               "poster": "assets/img/series/dan_da_dan_s1.webp",
-              "file": "",
+              "file": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1333.mp4",
               "fileSub": "",
               "isYoutube": false
             },
