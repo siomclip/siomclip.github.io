@@ -6776,7 +6776,7 @@ const DB = {
           "meta": "149 Dk • 1080p",
           "desc": "Altı Sonsuzluk Taşı'nı toplayarak evrendeki yaşamın yarısını yok etmeyi amaçlayan Thanos'a karşı Yenilmezler, Galaksinin Koruyucuları, Doktor Strange ve Wakanda ordusu kader belirleyen bir savaşa girer.",
           "poster": "assets/img/avengers_3_2018.webp",
-          "trailer": "",
+          "trailer": "https://nearly-sample-belongs-bronze.trycloudflare.com/stream/1343.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
