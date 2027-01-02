@@ -6804,7 +6804,7 @@ const DB = {
           "meta": "150 Dk • 1080p",
           "desc": "Çoklu evrenler arasındaki sınırların zayıflayıp gerçekliklerin çarpışma tehlikesiyle karşı karşıya kaldığı büyük krizde; Avengers, Wakandalılar, Fantastik Dörtlü, Yeni Avengers ve orijinal X-Men ekibi çoklu evrenin geleceğini korumak için Dr. Doom'a karşı birleşir.",
           "poster": "assets/img/avengers_5_doomsday_2026.webp",
-          "trailer": "",
+          "trailer": "https://nearly-sample-belongs-bronze.trycloudflare.com/stream/1340.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
