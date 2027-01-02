@@ -6790,7 +6790,7 @@ const DB = {
           "meta": "181 Dk • 1080p",
           "desc": "Thanos'un yarattığı yıkımın ardından hayatta kalan Yenilmezler, evrenin dengesini geri getirmek ve kaybettiklerini kurtarmak için zamana meydan okuyan son bir görevde yeniden bir araya gelir.",
           "poster": "assets/img/avengers_4_2019.webp",
-          "trailer": "",
+          "trailer": "https://nearly-sample-belongs-bronze.trycloudflare.com/stream/1344.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
