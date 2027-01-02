@@ -6762,7 +6762,7 @@ const DB = {
           "meta": "141 Dk • 1080p",
           "desc": "Tony Stark ve Bruce Banner'ın barış koruma programı olarak başlattığı yapay zekâ Ultron bilinç kazanıp insanlığı yok etmeye karar verince Yenilmezler, şimdiye kadarki en tehlikeli teknolojik tehdidi durdurmak zorunda kalır.",
           "poster": "assets/img/avengers_2_2015.webp",
-          "trailer": "",
+          "trailer": "https://nearly-sample-belongs-bronze.trycloudflare.com/stream/1342.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
