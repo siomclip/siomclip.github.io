@@ -6835,7 +6835,7 @@ const DB = {
           "desc": "Genetiği değiştirilmiş bir örümceğin ısırığıyla olağanüstü güçler kazanan lise öğrencisi Peter Parker, 'Büyük güç, büyük sorumluluk getirir' sözünü rehber edinerek Yeşil Cin'e karşı New York'u korumaya başlar.",
           "poster": "assets/img/orumcek_adam_1_2002.webp",
           "trailer": "https://tries-potter-yacht-competing.trycloudflare.com/stream/1317.mp4",
-          "file": "",
+          "file": "https://nearly-sample-belongs-bronze.trycloudflare.com/stream/1351.mp4",
           "fileSub": "",
           "isYoutube": false
         },
