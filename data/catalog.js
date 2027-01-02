@@ -6731,7 +6731,7 @@ const DB = {
       "searchTags": "avengers serisi, yenilmezler serisi, avengers, yenilmezler, doomsday, doktor doom, doctor doom, robert downey jr, endgame, oyunun sonu, infinity war, sonsuzluk savaşı, age of ultron, ultron çağı, marvel, mcu, aksiyon, bilim kurgu, fantastik, süper kahraman, 2012, 2015, 2018, 2019, 2026, dublaj, altyazili",
       "desc": "Dünya'nın en güçlü kahramanlarını bir araya getiren 5 filmlik efsanevi Avengers sinema serisi — 2012'deki ilk birleşmeden Thanos'la büyük savaşa ve çoklu evreni sarsan Avengers: Doomsday'e (2026) kadar tamamı 1080p yüksek kalite.",
       "poster": "assets/img/avengers_serisi_main.webp",
-      "trailer": "",
+      "trailer": "https://nearly-sample-belongs-bronze.trycloudflare.com/stream/1340.mp4",
       "isCollection": true,
       "year": "Koleksiyon",
       "match": "99%",
