@@ -256,7 +256,7 @@ const DB = {
               "desc": "Dan Da Dan 1. Sezon 12. Bölüm.",
               "poster": "assets/img/series/dan_da_dan_s1.webp",
               "file": "https://nearly-sample-belongs-bronze.trycloudflare.com/stream/1349.mp4",
-              "fileSub": "",
+              "fileSub": "https://nearly-sample-belongs-bronze.trycloudflare.com/stream/1350.mp4",
               "isYoutube": false
             }
           ]
