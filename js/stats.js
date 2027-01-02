@@ -12,19 +12,56 @@ window.SiomStats = (function () {
       .forEach(k => localStorage.removeItem(k));
   } catch (e) {}
 
-  async function resolveHost() {
-    const sources = [
-      'https://raw.githubusercontent.com/siomclip/siomclip.github.io/main/streamer_url.txt?t=' + Math.floor(Date.now() / 15000),
-      'streamer_url.txt'
-    ];
-    for (const src of sources) {
-      try {
-        const res = await fetch(src, { cache: 'no-store' });
-        const url = res.ok ? (await res.text()).trim().replace(/\/+$/, '') : '';
-        if (url.startsWith('https://')) return (host = url);
-      } catch (e) {}
+  async function fetchTextSafe(url, opts, timeoutMs = 4000) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tid = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(url, { cache: 'no-store', ...(opts || {}), ...(ctrl ? { signal: ctrl.signal } : {}) });
+      if (!res.ok) return '';
+      const txt = (await res.text()).trim().replace(/\/+$/, '');
+      return txt.startsWith('https://') ? txt : '';
+    } catch (e) {
+      return '';
+    } finally {
+      if (tid) clearTimeout(tid);
     }
-    return host;
+  }
+
+  async function isHostOnline(candidate, timeoutMs = 3500) {
+    const ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    const tid = ctrl ? setTimeout(() => ctrl.abort(), timeoutMs) : null;
+    try {
+      const res = await fetch(candidate + '/', { cache: 'no-store', ...(ctrl ? { signal: ctrl.signal } : {}) });
+      return res.ok;
+    } catch (e) {
+      return false;
+    } finally {
+      if (tid) clearTimeout(tid);
+    }
+  }
+
+  async function resolveHost() {
+    const bust = Date.now();
+    // Same-origin GitHub Pages + zero-CDN GitHub API raw + raw.githubusercontent fallback
+    const [pagesUrl, apiUrl, rawUrl] = await Promise.all([
+      fetchTextSafe('streamer_url.txt?t=' + bust),
+      fetchTextSafe('https://api.github.com/repos/siomclip/siomclip.github.io/contents/streamer_url.txt?t=' + bust, {
+        headers: { Accept: 'application/vnd.github.raw+json' }
+      }),
+      fetchTextSafe('https://raw.githubusercontent.com/siomclip/siomclip.github.io/main/streamer_url.txt?t=' + bust)
+    ]);
+
+    const candidates = [];
+    for (const u of [pagesUrl, apiUrl, rawUrl]) {
+      if (u && !candidates.includes(u)) candidates.push(u);
+    }
+    if (candidates.length === 0) return host;
+    if (candidates.length === 1) return (host = candidates[0]);
+
+    // Multiple candidates during CDN propagation: pick the live reachable tunnel
+    const checks = await Promise.all(candidates.map(async u => ({ u, ok: await isHostOnline(u) })));
+    const alive = checks.find(c => c.ok);
+    return (host = alive ? alive.u : candidates[0]);
   }
 
   const hostReady = resolveHost();

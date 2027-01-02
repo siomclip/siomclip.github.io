@@ -1499,7 +1499,7 @@
     <div class="dock-highlights" id="dock-highlights">✨ highlights</div>
 </div>
 
-<script src="js/stats.js"></script>
+<script src="js/stats.js?v=2"></script>
 <script>
     /* ─── URL parametrelerini parse et ─── */
     const params     = new URLSearchParams(window.location.search);
@@ -1672,13 +1672,28 @@
     /* ─── İlk yükleme ─── */
     const container = document.getElementById('video-container');
 
-    function startInitialPlayback() {
+    async function startInitialPlayback() {
         if (!fileUrl && !fileSubUrl) {
             container.innerHTML = '<div style="color:rgba(255,255,255,0.35);font-size:17px;font-weight:500;padding:20px;">Geçersiz video adresi.</div>';
             fadeOutLoader();
-        } else {
-            loadMovie();
+            return;
         }
+        const needsHostSync = (fileUrl + fileSubUrl + trailerUrl).includes('trycloudflare.com');
+        if (needsHostSync && window.SiomStats && SiomStats.hostReady) {
+            try {
+                const h = await Promise.race([
+                    SiomStats.hostReady,
+                    new Promise(r => setTimeout(() => r(''), 3000))
+                ]);
+                if (h) {
+                    activeHost = h;
+                    fileUrl = migrateStreamerUrl(fileUrl, h);
+                    fileSubUrl = migrateStreamerUrl(fileSubUrl, h);
+                    trailerUrl = migrateStreamerUrl(trailerUrl, h);
+                }
+            } catch (e) {}
+        }
+        loadMovie();
     }
 
     /* ─── Toggle aksiyonları ─── */
