@@ -1688,7 +1688,7 @@
         document.getElementById('btn-movie').classList.add('active');
         document.getElementById('btn-trailer').classList.remove('active');
         document.getElementById('badge-label').textContent = 'SİNEMA MODU';
-        if (fileSubUrl) document.getElementById('lang-row').style.display = 'flex';
+        if (fileUrl && fileSubUrl) document.getElementById('lang-row').style.display = 'flex';
         showLoader();
         loadMovie();
     }
