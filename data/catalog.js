@@ -6748,7 +6748,7 @@ const DB = {
           "meta": "143 Dk • 1080p",
           "desc": "Loki'nin Tesseract'ı ele geçirerek Dünya'yı istila etme planı karşısında S.H.I.E.L.D. Direktörü Nick Fury, Iron Man, Kaptan Amerika, Thor, Hulk, Black Widow ve Hawkeye'ı tek bir ekipte bir araya getirir.",
           "poster": "assets/img/avengers_1_2012.webp",
-          "trailer": "",
+          "trailer": "https://nearly-sample-belongs-bronze.trycloudflare.com/stream/1341.mp4",
           "file": "",
           "fileSub": "",
           "isYoutube": false
